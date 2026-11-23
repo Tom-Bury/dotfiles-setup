@@ -56,10 +56,10 @@ func (app launcher) openBase(ctx context.Context) error {
 	if err := app.client.Create(ctx, spec); err != nil {
 		return err
 	}
-	if err := app.client.Run(ctx, sandbox.RunSpec{Name: spec.Name, NetworkAllow: []string{"*"}}); err != nil {
+	if err := app.client.Run(ctx, sandbox.RunSpec{Name: spec.Name, NetworkAllow: []string{"**"}}); err != nil {
 		return err
 	}
-	if err := app.client.RemoveNetworkRule(ctx, spec.Name, "*"); err != nil {
+	if err := app.client.RemoveNetworkRule(ctx, spec.Name, "**"); err != nil {
 		return err
 	}
 	fmt.Fprint(os.Stderr, "Save this base as the project template? [y/N] ")

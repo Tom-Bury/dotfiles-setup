@@ -71,7 +71,7 @@ func (client Client) RemoveAll(ctx context.Context) error {
 
 // RemoveNetworkRule removes the sandbox-specific network allow rule.
 func (client Client) RemoveNetworkRule(ctx context.Context, name, domain string) error {
-	return client.run(ctx, "policy", "rm", "network", "--sandbox", name, domain)
+	return client.run(ctx, "policy", "rm", "network", "--sandbox", name, "--resource", domain)
 }
 
 // SaveTemplate saves a sandbox as a named template.

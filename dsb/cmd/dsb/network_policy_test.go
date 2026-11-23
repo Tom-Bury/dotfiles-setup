@@ -25,6 +25,7 @@ func TestBaseCreationIgnoresConfiguredAllowlist(t *testing.T) {
 		t.Fatal(err)
 	}
 	assertSbxCall(t, "policy", "allow", "network", "--sandbox", launcher.baseSandboxName, "*")
+	assertSbxCall(t, "policy", "rm", "network", "--sandbox", launcher.baseSandboxName, "--resource", "**")
 }
 
 func TestAllowlistRejectsInvalidDomains(t *testing.T) {
