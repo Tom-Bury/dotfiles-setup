@@ -44,7 +44,6 @@ func startupPlan(dir string, paths startupPaths) sandbox.Startup {
 	startup.Links = append(startup.Links, sandbox.Symlink{
 		Source:               path.Join(paths.PiAuth, "auth.json"),
 		Target:               path.Join(agentDir, "auth.json"),
-		PreserveExisting:     true,
 		RequireRegularSource: true,
 		SkipIfParentSymlink:  true,
 	})

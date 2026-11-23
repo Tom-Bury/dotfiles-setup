@@ -99,6 +99,13 @@ func (app launcher) open(ctx context.Context, spec sandbox.Creation, mountsFor f
 		return app.client.Run(ctx, run)
 	}
 
+	explicitMounts := spec.ExtraMounts
+	if len(explicitMounts) == 0 {
+		spec.ExtraMounts, err = app.loadMountTemplate(spec.Workspace)
+		if err != nil {
+			return err
+		}
+	}
 	mounts, err := mountsFor(ctx, spec)
 	if err != nil {
 		return err
@@ -106,6 +113,11 @@ func (app launcher) open(ctx context.Context, spec sandbox.Creation, mountsFor f
 	spec.Mounts = mounts
 	if err := app.client.Create(ctx, spec); err != nil {
 		return err
+	}
+	if len(explicitMounts) > 0 {
+		if err := app.saveMountTemplate(spec.Workspace, explicitMounts); err != nil {
+			return fmt.Errorf("save mount template: %w", err)
+		}
 	}
 	// Creation already wrote the script through the startup mount.
 	return app.client.Run(ctx, run)

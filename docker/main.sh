@@ -222,6 +222,10 @@ sync_pi() {
   run_sudo cp -a "$ROOT_DIR/shared/.pi/agent/." "$HOME/.pi/agent/"
   run_sudo chown -R "$(id -un):$(id -gn)" "$HOME/.pi"
   print_footer ".pi synced to $HOME/.pi"
+
+  print_header "Installing .pi extensions 🧩"
+  pi install npm:pi-subagents
+  print_footer ".pi extensions installed"
 }
 
 sync_yazi() {

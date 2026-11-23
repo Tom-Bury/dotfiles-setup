@@ -51,6 +51,10 @@ On success, dsb creates the result branch in the host repository without checkin
 On failure, dsb attempts to stop the sandbox and continues with the next task. Ctrl-C stops the queue.
 
 Read `run/result`, `run/stderr`, and `run/response.md` in the task folder to review a run.
+Pi saves its JSONL session under `output/session/` on the host, so session data written before a failure or timeout is retained.
+After Pi exits, dsb also exports each session there as HTML.
+A timeout can stop the export before it finishes.
+Session files can contain prompts, tool output, and sensitive data. Review them before sharing.
 `run/sandbox` contains its sandbox name. A `run/` directory prevents automatic retries, even after interruption.
 Before retrying, recover any changes from a retained sandbox and move the `run/` directory aside. Choose a new branch if the old one already exists.
 
@@ -63,7 +67,7 @@ Before retrying, recover any changes from a retained sandbox and move the `run/`
 5. Run `dsb` in a project directory. Sign in to Pi there. The project gets the shared login directory, not the build sandbox.
 
 The Go launcher keeps the existing sandbox names. Interactive projects use the directory basename, so use distinct basenames.
-Use `dsb open [MOUNT ...]` to pass extra mounts when you first create a project sandbox.
+Use `dsb open [MOUNT ...]` to pass extra mounts when you first create a project sandbox. Successful creation saves those mounts per canonical project directory under `~/.dsb/templates`; recreating without arguments, including after `dsb nuke`, reuses them. Task runs and `dsb auto` also use these mounts in addition to task inputs. Explicit mounts on a new sandbox replace the saved template; existing sandboxes are unchanged. Remove the corresponding template file to stop reuse.
 When `dsb` creates a sandbox, it writes a startup script under `~/.dsb/runtime`.
 It mounts that directory read-only in the sandbox. Keep it while the sandbox exists.
 The shell hook loads the script from a fixed path. It does not load scripts from the current project.

@@ -34,6 +34,7 @@ func (app launcher) Task(ctx context.Context, args []string) error {
 			return openTask(ctx, store, args[1])
 		}
 	}
+
 	entries, err := store.List()
 	if err != nil {
 		return err

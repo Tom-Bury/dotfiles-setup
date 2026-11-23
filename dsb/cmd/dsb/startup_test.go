@@ -53,7 +53,7 @@ printf '%s\n' "${GOMODCACHE-unset}" "${GOPROXY-unset}" "${GOTOOLCHAIN-unset}" "$
 	}
 }
 
-func TestStartupWithoutDotfilesPreservesLocalAuth(t *testing.T) {
+func TestStartupWithoutDotfilesReplacesLocalAuth(t *testing.T) {
 	root := t.TempDir()
 	home := filepath.Join(root, "home")
 	paths := startupPaths{PiAuth: filepath.Join(root, "auth")}
@@ -71,12 +71,7 @@ func TestStartupWithoutDotfilesPreservesLocalAuth(t *testing.T) {
 	if got := runStartupShell(t, home, root, `source ./startup.sh; printf '%s' "${GOMODCACHE-unset}"`); got != "unset" {
 		t.Fatalf("set GOMODCACHE without a mount: %q", got)
 	}
-	if got := readTestFile(t, localAuth); got != "local" {
-		t.Fatalf("local auth was not preserved: %q", got)
-	}
-	if err := os.Remove(localAuth); err != nil {
-		t.Fatal(err)
-	}
+	assertLink(t, localAuth, auth)
 	runStartupShell(t, home, root, `source ./startup.sh`)
 	assertLink(t, localAuth, auth)
 }

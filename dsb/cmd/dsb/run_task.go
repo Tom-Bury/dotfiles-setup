@@ -107,6 +107,10 @@ func (app launcher) executeTask(ctx context.Context, dir string, cfg task.Settin
 		Template:  app.projectTemplateName,
 		Workspace: workspace,
 	}
+	spec.ExtraMounts, err = app.loadMountTemplate(workspace)
+	if err != nil {
+		return fmt.Errorf("load mount template: %w", err)
+	}
 	spec.Mounts = app.taskMounts(spec, dir, output, cfg.Mounts)
 	defer func() {
 		runErr = app.finishTask(name, logFile, runErr)
@@ -173,11 +177,23 @@ func runTaskPrompt(inside sandboxExec, dir string, cfg task.Settings, prompt str
 	if err != nil {
 		return err
 	}
-	const script = `source /mnt/dsb/startup.sh && exec pi --print --provider "$1" --model "$2" --thinking "$3" "$4"`
-	const instructions = "Run unattended. Commit task changes on the current branch. Do not push. " +
-		"Read inputs from /mnt/task and /mnt/input if present. " +
-		"Write requested artifacts to /mnt/output. Report checks and limitations."
-	promptText := "Task specification:\n\n" + prompt + "\n\n" + instructions
+	const script = `source /mnt/dsb/startup.sh || exit $?
+pi --print --session-dir /mnt/output/session --provider "$1" --model "$2" --thinking "$3" "$4"
+status=$?
+for session in /mnt/output/session/*.jsonl; do
+  [ -f "$session" ] || continue
+  pi --export "$session" "${session%.jsonl}.html" >&2 || { [ "$status" -ne 0 ] || status=1; }
+done
+exit "$status"`
+	const instruction = `
+You are an unattended AI agent, required to run the following task until completion.
+DO NOT STOP until ALL goals are met, as described by the 'done when' section below.
+Even if you cannot install dependencies or run tests, complete the task anyway to the best of your abilities.
+Commit task changes on the current branch. Do not push.
+Read inputs from /mnt/task and /mnt/input if present.
+Write requested artifacts to /mnt/output. Report checks and limitations.
+`
+	promptText := instruction + "Task specification:\n\n" + prompt
 	promptErr := inside(response, "bash", "-lc", script, "dsb", cfg.Provider, cfg.Model, cfg.Thinking, promptText)
 	return errors.Join(promptErr, response.Close())
 }

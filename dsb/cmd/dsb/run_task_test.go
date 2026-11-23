@@ -2,9 +2,31 @@ package main
 
 import (
 	"io"
+	"os"
+	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
+
+	"dsb/internal/task"
 )
+
+func TestRunTaskPromptSavesSession(t *testing.T) {
+	inside := func(out io.Writer, args ...string) error {
+		if len(args) < 3 || !strings.Contains(args[2], "--session-dir /mnt/output/session") {
+			t.Fatalf("Pi session directory not set: %v", args)
+		}
+		_, err := io.WriteString(out, "response")
+		return err
+	}
+	dir := t.TempDir()
+	if err := os.Mkdir(filepath.Join(dir, "run"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := runTaskPrompt(inside, dir, task.Settings{}, "task"); err != nil {
+		t.Fatal(err)
+	}
+}
 
 func TestPublishTaskBranch(t *testing.T) {
 	branch := taskBranch{ref: "refs/heads/task/demo", remote: "sandbox-demo", base: "base"}
