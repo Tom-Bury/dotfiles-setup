@@ -167,6 +167,7 @@ install_nvm() {
   set +u
   source "$bashrc"
 
+  nvm install 24
   nvm install --lts
   nvm use --lts
   nvm alias default node
