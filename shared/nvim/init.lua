@@ -1222,6 +1222,9 @@ do
 
     -- Terraform / OpenTofu
     'terraform',
+
+    -- Postgres
+    'pgformatter',
   })
 
   require('mason-tool-installer').setup { ensure_installed = ensure_installed }
@@ -1254,6 +1257,7 @@ do
         html = true,
         json = true,
         markdown = true,
+        sql = true,
       }
       if enabled_filetypes[vim.bo[bufnr].filetype] then
         return { timeout_ms = 3000 }
@@ -1280,6 +1284,7 @@ do
       html = { 'prettierd' },
       json = { 'prettierd' },
       markdown = { 'prettierd' },
+      sql = { 'pg_format' },
     },
   }
 
