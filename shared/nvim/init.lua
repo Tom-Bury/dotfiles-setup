@@ -1290,6 +1290,9 @@ do
 
   vim.keymap.set({ 'n', 'v' }, '<leader>f', function() require('conform').format { async = true } end, { desc = '[F]ormat buffer' })
 
+  -- Split comma-separated items onto separate lines in the visual selection.
+  vim.keymap.set('v', '<leader>s,', ':s/,/,\\r/g<CR>', { desc = '[S]plit selection at [,] commas' })
+
   vim.pack.add { gh 'MeanderingProgrammer/render-markdown.nvim'}
   require('render-markdown').setup({
     pipe_table = { enabled = false },
