@@ -29,6 +29,7 @@ APT_PACKAGES=(
 )
 
 NPM_PACKAGES=(
+  "@fission-ai/openspec@latest"
 )
 
 apt_package_available() {
