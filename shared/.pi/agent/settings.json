@@ -1,19 +1,23 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.1-terra",
-  "enabledModels": [
-    "openai-codex/*"
-  ],
-  "packages": [
-    "npm:pi-subagents"
-  ],
+  "defaultProvider": "anthropic",
+  "defaultModel": "claude-opus-5-5",
+  "enabledModels": ["anthropic/claude-*-5-*", "openai-codex/gpt-6*"],
+  "packages": ["npm:pi-subagents"],
+  "defaultTools": ["+codemode", "+grep", "+find", "+ls"],
+  "codemode": {
+    "mode": "on"
+  },
   "defaultThinkingLevel": "minimal",
   "modelThinkingLevels": {
+    "anthropic/claude-haiku-5-5": "medium",
+    "anthropic/claude-sonnet-5-5": "medium",
+    "anthropic/claude-opus-5-5": "high",
+    "anthropic/claude-fable-5-5": "high",
     "openai-codex/gpt-6-luna": "medium",
-    "openai-codex/gpt-6.1-terra": "medium",
-    "openai-codex/gpt-6.2-sol": "medium",
-    "openai-codex/gpt-6.2-astra": "medium"
+    "openai-codex/gpt-6.1-terra": "high",
+    "openai-codex/gpt-6.2-sol": "high",
+    "openai-codex/gpt-6.2-astra": "high"
   },
   "editorPaddingX": 1,
   "enableInstallTelemetry": false,
