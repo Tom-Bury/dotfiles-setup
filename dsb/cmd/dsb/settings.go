@@ -26,7 +26,7 @@ func loadSettings(home string) (settings, error) {
 		dotfilesDir:         filepath.Join(home, "personal/code/dotfiles-setup"),
 		sharedDir:           filepath.Join(stateDir, "shared"),
 		piAuthDir:           filepath.Join(stateDir, ".pi", "auth"),
-		allowedDomains:      "auth.openai.com,proxy.golang.org,sum.golang.org,storage.googleapis.com,registry.npmjs.org",
+		allowedDomains:      "auth.openai.com,proxy.golang.org,sum.golang.org,storage.googleapis.com,registry.npmjs.org,claude.ai,platform.claude.com",
 		runtimeDir:          filepath.Join(stateDir, "runtime"),
 	}
 	values := map[string]*string{

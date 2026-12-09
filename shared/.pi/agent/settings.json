@@ -18,7 +18,7 @@
   "editorPaddingX": 1,
   "enableInstallTelemetry": false,
   "treeFilterMode": "no-tools",
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.8.0",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
   }
