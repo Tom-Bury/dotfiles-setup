@@ -360,6 +360,7 @@ do
   vim.keymap.set('n', '<leader>p', '<cmd>bprevious<CR>', { desc = 'Move to [P]revious buffer' })
   vim.keymap.set('n', '<leader>x', close_buffer_keep_window, { desc = '[X] Close buffer, keep split' })
   vim.keymap.set('n', '<leader>w', '<cmd>write<CR>', { desc = '[W]rite buffer' })
+  vim.keymap.set('n', '<leader>fw', '<Cmd>noautocmd write<CR>', { desc = '[F]orce [W]rite without formatting' })
   vim.keymap.set('n', '<leader>!', ':!', { desc = 'Run shell command' })
   vim.keymap.set('n', '<leader>br', '<cmd>edit<CR>', { desc = '[B]uffer [R]eload from disk' })
   vim.keymap.set('n', '<leader>bR', '<cmd>edit!<CR>', { desc = '[B]uffer [R]eload from disk forcibly' })
@@ -1284,7 +1285,10 @@ do
       html = { 'prettierd' },
       json = { 'prettierd' },
       markdown = { 'prettierd' },
-      sql = { 'pg_format' },
+      sql = {
+        'pg_format',
+        extra_args = { '--wrap-limit', '80', '--wrap-after', '1', '--comma-break' },
+      },
     },
   }
 

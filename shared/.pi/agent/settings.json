@@ -25,5 +25,36 @@
   "lastChangelogVersion": "1.8.0",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+  },
+  "subagents": {
+    "defaultModel": "anthropic/claude-opus-5-5",
+    "defaultThinking": "medium",
+    "maxThinking": "high",
+    "agentOverrides": {
+      "scout": {
+        "model": "openai-codex/gpt-6-luna",
+        "thinking": "low"
+      },
+      "researcher": {
+        "model": "anthropic/claude-sonnet-5-5",
+        "thinking": "medium"
+      },
+      "worker": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high"
+      },
+      "reviewer": {
+        "model": "openai-codex/gpt-6.2-sol",
+        "thinking": "high"
+      },
+      "oracle": {
+        "model": "anthropic/claude-opus-5-5",
+        "thinking": "high"
+      },
+      "evidence-auditor": {
+        "model": "openai-codex/gpt-6.2-sol",
+        "thinking": "high"
+      }
+    }
   }
 }

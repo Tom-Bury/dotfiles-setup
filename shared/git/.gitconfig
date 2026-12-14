@@ -94,6 +94,7 @@
     a = add -i
     rba = rebase --update-refs
     r = restore
+    chown = commit --amend --reset-author --no-edit
     
     # Scripts
     swr = "!git fetch origin && git checkout $(git branch -r | sed 's/origin\\///' | fzf)"
