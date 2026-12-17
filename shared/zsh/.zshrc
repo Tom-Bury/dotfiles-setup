@@ -241,6 +241,15 @@ $prompt"
 # alias sourceenv="export $(grep -v '^#' .env | xargs)"
 # alias unsourceenv="unset $(grep -v '^#' .env | sed -E 's/(.*)=.*/\1/' | xargs)"
 
+portpid() {
+  if [[ -z "$1" ]]; then
+    echo "Usage: portpid PORT" >&2
+    return 2
+  fi
+
+  lsof -nP -iTCP:"$1" -sTCP:LISTEN
+}
+
 ###############################################
 # Starship prompt https://starship.rs/
 ###############################################
